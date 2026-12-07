@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.2](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.12.1...1.12.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **app:** keep the loop navigation in place whether the page scrolls or not ([#89](https://github.com/ulfgebhardt/dornhoeschen.de/issues/89)) ([74cbe41](https://github.com/ulfgebhardt/dornhoeschen.de/commit/74cbe419188a0015310ebe1b35b81ed7a7d5120f))
+
 ## [1.12.1](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.12.0...1.12.1) (2026-12-05)
 
 
