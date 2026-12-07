@@ -39,6 +39,10 @@ export default defineConfig({
           // player starts the same way every run; the refused-autoplay path is a unit test,
           // where the refusal can be stated rather than provoked.
           args: ['--autoplay-policy=no-user-gesture-required'],
+          // Headless Chromium hides scrollbars by default, so a page that scrolls is exactly
+          // as wide as one that does not — and a layout shift a reader sees on every desktop
+          // with classic scrollbars never shows up in the suite. Shown, like for a reader.
+          ignoreDefaultArgs: ['--hide-scrollbars'],
         },
       },
     },

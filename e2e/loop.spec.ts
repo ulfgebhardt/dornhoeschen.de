@@ -41,6 +41,11 @@ test.describe('a loop page', () => {
   test('keeps its navigation in place whatever shape the video has', async ({ page }) => {
     test.skip(TALLEST.id === WIDEST.id, 'every loop on the wall has the same shape')
 
+    // A full-HD desktop: tall enough that the widest loop fits without scrolling, while the
+    // tallest one does not — so one page carries a scrollbar and the other does not, and
+    // the header must not move by its width.
+    await page.setViewportSize({ width: 1920, height: 1080 })
+
     /** Where each control of the header sits — the thing a thumb or a cursor relies on. */
     async function controls(id: number) {
       await page.goto(detail(id))

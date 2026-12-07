@@ -21,6 +21,12 @@ body,
   height: 100%;
 }
 
+/* The scrollbar's space is kept whether the page scrolls or not: a short loop page and a
+   tall one would otherwise differ by its width, and everything centred moves between them. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   background: var(--bg);
