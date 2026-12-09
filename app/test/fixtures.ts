@@ -41,10 +41,10 @@ export function makeLoop(overrides: Partial<Loop> = {}): Loop {
  * - `sandstorm` sits on three loops in three spellings, all tied, so the button has to fall
  *   back to the one seen first;
  * - `techno` is on three loops, twice lower case — a majority the button follows;
- * - `chill` is on two loops but written three times, because loop 3 carries both spellings:
+ * - `chill` is on three loops but written four times, because loop 3 carries both spellings:
  *   the count is loops, the spelling is a vote, and the two must not be the same number;
- * - `sandstorm` and `techno` tie at three, so the alphabetical tiebreak has to decide;
- * - `solo` sits on a single loop, below the bar's threshold;
+ * - `chill`, `sandstorm` and `techno` tie at three, so the alphabetical tiebreak decides;
+ * - `duo` sits on two loops and `solo` on one, both below the bar's threshold;
  * - only loop 4 credits an earlier source, and loop 5 has no tags at all — pr0gramm hands
  *   those out too;
  * - loop 2 carries an `audioFix` and loop 4 an `edit`, never the same loop: the detail page
@@ -62,7 +62,7 @@ export const WALL: readonly Loop[] = [
   makeLoop({
     id: 2,
     title: 'Loop 2',
-    tags: ['Techno', 'sandstorm', 'sound', 'musik'],
+    tags: ['Techno', 'sandstorm', 'Chill', 'duo', 'sound', 'musik'],
     duration: 90,
     audioFix: {
       source: {
@@ -77,7 +77,7 @@ export const WALL: readonly Loop[] = [
       reason: 'Der eigene Ton dieses Posts ist kaputt.',
     },
   }),
-  makeLoop({ id: 3, title: 'Loop 3', tags: ['techno', 'chill', 'Chill'], duration: 45 }),
+  makeLoop({ id: 3, title: 'Loop 3', tags: ['techno', 'chill', 'Chill', 'duo'], duration: 45 }),
   makeLoop({
     id: 4,
     title: 'Loop 4',

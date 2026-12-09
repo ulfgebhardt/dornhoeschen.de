@@ -35,11 +35,11 @@ describe('the wall', () => {
   it('counts only what a filter leaves standing', async () => {
     const wrapper = await mountWall()
 
-    await tagButtons(wrapper)[2]!.trigger('click') // chill, on two loops
+    await tagButtons(wrapper)[0]!.trigger('click') // Chill, on loops 2, 3 and 4
     await nextTick()
 
-    expect(wrapper.get('.header__subtitle').text()).toBe('2 Loops · 1 min')
-    expect(wrapper.findAll('.tile')).toHaveLength(2)
+    expect(wrapper.get('.header__subtitle').text()).toBe('3 Loops · 3 min')
+    expect(wrapper.findAll('.tile')).toHaveLength(3)
   })
 })
 
@@ -50,16 +50,16 @@ describe('the tag bar', () => {
     // One button per tag, in the spelling the data mostly uses — `sandstorm` is written
     // three different ways across the wall and still gets one button reading three.
     expect(tagButtons(wrapper).map((button) => button.text())).toStrictEqual([
+      'Chill 3',
       'Sandstorm 3',
       'techno 3',
-      'Chill 2',
     ])
   })
 
   it('shows every loop a button counts, whatever spelling it carries', async () => {
     const wrapper = await mountWall()
 
-    await tagButtons(wrapper)[0]!.trigger('click') // Sandstorm, on loops 1, 2 and 4
+    await tagButtons(wrapper)[1]!.trigger('click') // Sandstorm, on loops 1, 2 and 4
     await nextTick()
 
     expect(wrapper.findAll('.tile')).toHaveLength(3)

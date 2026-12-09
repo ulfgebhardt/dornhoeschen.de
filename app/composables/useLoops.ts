@@ -16,6 +16,13 @@ const GENERIC_TAGS = new Set(genericTagList)
 
 const allLoops = (loopsData as Loop[]).slice()
 
+/**
+ * How many loops a tag needs before it gets a button. At two, pr0gramm's one-off jokes
+ * (`bisschen schwul`, `alle kauen keiner isst`) made up most of the bar: 41 buttons, of which
+ * 14 carry three loops or more. A tag below the bar stays reachable from the detail page.
+ */
+const MIN_LOOPS_PER_TAG = 3
+
 export interface Preferences {
   volume: number
   muted: boolean
@@ -109,7 +116,7 @@ export function useLoops(): Loops {
       }
     }
     return [...groups.entries()]
-      .filter(([, group]) => group.count > 1)
+      .filter(([, group]) => group.count >= MIN_LOOPS_PER_TAG)
       .sort(([left, a], [right, b]) => b.count - a.count || left.localeCompare(right))
       .map(([tag, group]) => ({
         tag,
