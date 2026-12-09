@@ -31,7 +31,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -63,14 +69,26 @@ button {
   border-radius: var(--radius);
   background: var(--bg-raised);
   white-space: nowrap;
-  transition: border-color 0.15s, background 0.15s;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
 }
 
-.button:hover {
-  border-color: var(--fg-muted);
+@media (hover: hover) {
+  .button:hover {
+    border-color: var(--fg-muted);
+  }
 }
 
-.button[aria-pressed="true"] {
+/* A finger needs more than the 26 px a tag button has with a mouse. 40 px rather than the
+   44 px of Apple's guideline: the tag bar wraps, and every extra pixel is one row taller. */
+@media (pointer: coarse) {
+  .button {
+    min-height: 2.5rem;
+  }
+}
+
+.button[aria-pressed='true'] {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 18%, var(--bg-raised));
 }

@@ -43,10 +43,28 @@
       transform 0.15s;
   }
 
-  .tile:hover,
-  .tile:focus-within {
+  /* Hover only where there is a pointer that hovers: a touch screen applies `:hover` on tap
+     and keeps it, so going back to the wall left the tapped tile lifted with its title on.
+     Keyboard focus gets the same, through `:focus-visible` — a tap focuses the link too,
+     but not visibly. */
+  @media (hover: hover) {
+    .tile:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .tile:hover .tile__meta {
+      opacity: 1;
+    }
+  }
+
+  .tile:has(.tile__hit:focus-visible) {
     border-color: var(--accent);
     transform: translateY(-2px);
+  }
+
+  .tile:has(.tile__hit:focus-visible) .tile__meta {
+    opacity: 1;
   }
 
   .tile__hit {
@@ -84,11 +102,6 @@
     opacity: 0;
     transition: opacity 0.15s;
     pointer-events: none;
-  }
-
-  .tile:hover .tile__meta,
-  .tile:focus-within .tile__meta {
-    opacity: 1;
   }
 
   .tile__title {
