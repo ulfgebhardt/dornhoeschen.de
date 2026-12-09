@@ -87,6 +87,41 @@ describe('the tag bar', () => {
   })
 })
 
+describe('the tag bar toggle', () => {
+  // Which tags a collapsed bar hides is CSS, per breakpoint — the e2e suite checks that on
+  // real viewports. Here: the state the CSS hangs off, and what the toggle says about it.
+  it('starts collapsed and offers all tags', async () => {
+    const wrapper = await mountWall()
+    const toggle = wrapper.get('.tags__toggle')
+
+    expect(wrapper.get('.tags').classes()).not.toContain('tags--expanded')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
+    expect(toggle.attributes('aria-controls')).toBe(wrapper.get('.tags').attributes('id'))
+    expect(toggle.text()).toBe('Alle Tags')
+  })
+
+  it('expands the bar and collapses it again', async () => {
+    const wrapper = await mountWall()
+
+    await wrapper.get('.tags__toggle').trigger('click')
+
+    expect(wrapper.get('.tags').classes()).toContain('tags--expanded')
+    expect(wrapper.get('.tags__toggle').attributes('aria-expanded')).toBe('true')
+    expect(wrapper.get('.tags__toggle').text()).toBe('Weniger')
+
+    await wrapper.get('.tags__toggle').trigger('click')
+
+    expect(wrapper.get('.tags').classes()).not.toContain('tags--expanded')
+    expect(wrapper.get('.tags__toggle').text()).toBe('Alle Tags')
+  })
+
+  it('keeps every tag in the markup while collapsed, so nothing waits on the client', async () => {
+    const wrapper = await mountWall()
+
+    expect(tagButtons(wrapper)).toHaveLength(3)
+  })
+})
+
 describe('an empty wall', () => {
   it('names the command that fills it instead of showing nothing', async () => {
     const wrapper = await mountWall()
