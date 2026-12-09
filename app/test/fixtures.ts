@@ -37,10 +37,13 @@ export function makeLoop(overrides: Partial<Loop> = {}): Loop {
  * the same shapes the real data has:
  *
  * - `Video`/`sound`/`loop` are generic tags in three spellings, `Musik`/`musik` is one the
- *   ingest script has always known and the filter bar used to miss;
+ *   ingest script has always known and the filter bar used to miss; `mit ton` is generic
+ *   too and sits on three loops as `"mit Ton"`, `Mit-Ton` and `mit ton` — only folding the
+ *   list as well keeps it off the bar;
  * - `sandstorm` sits on three loops in three spellings, all tied, so the button has to fall
- *   back to the one seen first;
- * - `techno` is on three loops, twice lower case — a majority the button follows;
+ *   back to the one seen first — one of them `Sand Storm`, which only folding joins up;
+ * - `techno` is on three loops, twice lower case — a majority the button follows; loop 3
+ *   also carries `"Techno"`, quoted, which must neither count twice nor win the vote;
  * - `chill` is on three loops but written four times, because loop 3 carries both spellings:
  *   the count is loops, the spelling is a vote, and the two must not be the same number;
  * - `chill`, `sandstorm` and `techno` tie at three, so the alphabetical tiebreak decides;
@@ -62,7 +65,7 @@ export const WALL: readonly Loop[] = [
   makeLoop({
     id: 2,
     title: 'Loop 2',
-    tags: ['Techno', 'sandstorm', 'Chill', 'duo', 'sound', 'musik'],
+    tags: ['Techno', 'sandstorm', 'Chill', 'duo', 'sound', 'musik', '"mit Ton"'],
     duration: 90,
     audioFix: {
       source: {
@@ -77,11 +80,16 @@ export const WALL: readonly Loop[] = [
       reason: 'Der eigene Ton dieses Posts ist kaputt.',
     },
   }),
-  makeLoop({ id: 3, title: 'Loop 3', tags: ['techno', 'chill', 'Chill', 'duo'], duration: 45 }),
+  makeLoop({
+    id: 3,
+    title: 'Loop 3',
+    tags: ['techno', 'chill', 'Chill', '"Techno"', 'duo', 'Mit-Ton'],
+    duration: 45,
+  }),
   makeLoop({
     id: 4,
     title: 'Loop 4',
-    tags: ['SANDSTORM', 'Chill', 'solo', 'loop'],
+    tags: ['Sand Storm', 'Chill', 'solo', 'loop', 'mit ton'],
     duration: 15,
     source: { ...makeLoop({ id: 4 }).source, original: 'https://youtube.com/watch?v=x' },
     edit: { reason: 'Am Ende hing eine Sekunde Stille.', shortenedBy: 1 },

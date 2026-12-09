@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 
+import { foldTag } from '../shared/utils/tags'
+
 import { waitForHydration } from './helpers'
 import { FIRST, LOOPS } from './loops'
 
@@ -30,12 +32,9 @@ test.describe('the wall', () => {
     const tag = page.locator('.tags__item').first()
     // The button shows one spelling of a tag the data may write several ways, and the filter
     // behind it matches all of them — so the expectation has to fold as well.
-    const name = (await tag.textContent())!
-      .trim()
-      .replace(/\s+\d+$/, '')
-      .toLowerCase()
+    const name = foldTag((await tag.textContent())!.trim().replace(/\s+\d+$/, ''))
     const expected = LOOPS.filter((loop) =>
-      loop.tags.some((entry) => entry.toLowerCase() === name),
+      loop.tags.some((entry) => foldTag(entry) === name),
     ).length
 
     await tag.click()
@@ -52,14 +51,12 @@ test.describe('the wall', () => {
   test('gives a tag one button, however many ways the data spells it', async ({ page }) => {
     await page.goto('/')
     const labels = (await page.locator('.tags__item').allTextContents()).map((text) =>
-      text
-        .trim()
-        .replace(/\s+\d+$/, '')
-        .toLowerCase(),
+      foldTag(text.trim().replace(/\s+\d+$/, '')),
     )
 
     // Against the real wall, not a fixture: the bar used to hand `Original Content` and
-    // `original content` separate counts and then drop the smaller one. Two buttons folding
+    // `original content` separate counts and then drop the smaller one, and later gave
+    // `Pixel Art` and `Pixelart` a button each. Two buttons folding
     // to one name means the counting came apart again.
     expect(labels.length).toBeGreaterThan(0)
     expect(new Set(labels).size).toBe(labels.length)

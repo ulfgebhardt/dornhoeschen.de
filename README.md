@@ -79,8 +79,12 @@ sichtbar, auch wenn er weiter hinten steht. Die Anzahl steht im CSS, nicht im
 Script: die vorgerenderte Seite hat damit schon die richtige Länge und springt
 beim Laden nicht.
 
-pr0gramm kennt keine Groß-/Kleinschreibung bei Tags: derselbe Tag kommt als
-`Original Content` und `original content` zurück. Die Leiste fasst sie zu einem
+pr0gramm behandelt jede Schreibweise als eigenen Tag: derselbe Tag kommt als
+`Original Content` und `original content`, als `Pixel Art` und `Pixelart` oder
+als `Musik` und `"Musik"` zurück. Verglichen wird deshalb ohne Groß-/Kleinschreibung,
+Anführungszeichen, Leerzeichen, Binde- und Unterstriche
+([`shared/utils/tags.ts`](shared/utils/tags.ts) — dieselbe Regel nutzt auch das
+Ingest-Script für die Liste der generischen Tags). Die Leiste fasst sie zu einem
 Knopf zusammen und zeigt die Schreibweise, die die meisten Loops verwenden (bei
 Gleichstand die des neuesten). Gefiltert wird entsprechend über alle
 Schreibweisen — die Zahl auf dem Knopf ist die Zahl der Loops, die er öffnet.

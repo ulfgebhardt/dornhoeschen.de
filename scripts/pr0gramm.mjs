@@ -6,6 +6,7 @@
  */
 
 import genericTagList from '../content/generic-tags.json' with { type: 'json' }
+import { foldTag } from '../shared/utils/tags.ts'
 
 const API = 'https://pr0gramm.com/api'
 const VID_CDN = 'https://vid.pr0gramm.com'
@@ -17,7 +18,7 @@ const THUMB_CDN = 'https://thumb.pr0gramm.com'
  * `content/` so both sides read it: this file is plain Node, the composable is a Nuxt app,
  * and JSON is the one format neither has to be taught.
  */
-const GENERIC_TAGS = new Set(genericTagList)
+const GENERIC_TAGS = new Set(genericTagList.map(foldTag))
 
 /** Accepts a full pr0gramm URL or a bare item id. */
 export function parseItemId(input) {
@@ -89,7 +90,7 @@ export async function fetchTags(id) {
  * on confidence — a far better title than the bare item id.
  */
 export function guessTitle(tags, id) {
-  const named = tags.find((tag) => !GENERIC_TAGS.has(tag.toLowerCase()) && tag.length > 3)
+  const named = tags.find((tag) => !GENERIC_TAGS.has(foldTag(tag)) && tag.length > 3)
   return named ?? `Loop ${id}`
 }
 
