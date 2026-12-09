@@ -35,7 +35,7 @@ describe('the wall', () => {
 
     setTag('sandstorm')
 
-    // The three write it `Sandstorm`, `sandstorm` and `SANDSTORM`; the filter takes all of
+    // The three write it `Sandstorm`, `sandstorm` and `Sand Storm`; the filter takes all of
     // them, or the button would promise three loops and show one.
     expect(ids(loops.value)).toStrictEqual([1, 2, 4])
   })
@@ -98,8 +98,36 @@ describe('the tag bar', () => {
   it('shows the spelling it saw first when none of them is in the majority', () => {
     const { tags } = useLoops()
 
-    // `Sandstorm`, `sandstorm` and `SANDSTORM`, one each — loop 1 is at the top of the wall.
+    // `Sandstorm`, `sandstorm` and `Sand Storm`, one each — loop 1 is at the top of the wall.
     expect(tags.value.find((entry) => entry.tag === 'sandstorm')?.label).toBe('Sandstorm')
+  })
+
+  it('folds quotes and separators as well as case', () => {
+    const { tags, setTag, loops } = useLoops()
+
+    // `Sand Storm` on loop 4 and `"Techno"` on loop 3 are no buttons of their own, and the
+    // filters behind `sandstorm` and `techno` take them in.
+    expect(tags.value.map((entry) => entry.label)).toStrictEqual(['Chill', 'Sandstorm', 'techno'])
+
+    setTag('sandstorm')
+
+    expect(ids(loops.value)).toStrictEqual([1, 2, 4])
+  })
+
+  it('takes a tag from the detail page in any spelling the data has', () => {
+    const { activeTag, setTag } = useLoops()
+
+    setTag('"Techno"')
+
+    expect(activeTag.value).toBe('techno')
+  })
+
+  it('hides a generic tag however it is written', () => {
+    const { tags } = useLoops()
+    const listed = tags.value.map((entry) => entry.tag)
+
+    // `mit ton` is on the generic list; the list is folded like the tags it is matched with.
+    expect(listed).not.toContain('mitton')
   })
 
   it('counts a loop once even when it carries two spellings of the same tag', () => {
