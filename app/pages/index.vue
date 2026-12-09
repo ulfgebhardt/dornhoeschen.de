@@ -146,6 +146,24 @@
     break-inside: avoid;
   }
 
+  /* Below two 260 px columns the wall fell back to one, and a single poster filled most of a
+     phone's screen. Two narrower columns show four to six loops at once; the gutters shrink
+     with them so the posters keep the width. */
+  @media (max-width: 559px) {
+    .page {
+      padding: 0.75rem;
+    }
+
+    .grid {
+      columns: 2;
+      gap: 0.5rem;
+    }
+
+    .grid > * {
+      margin-bottom: 0.5rem;
+    }
+  }
+
   .empty {
     padding: 4rem 0;
     color: var(--fg-muted);
