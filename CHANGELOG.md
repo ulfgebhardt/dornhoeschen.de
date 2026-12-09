@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.13.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.12.2...1.13.0) (2026-12-09)
+
+
+### Features
+
+* **app:** collapse the tag bar to the most used tags ([#91](https://github.com/ulfgebhardt/dornhoeschen.de/issues/91)) ([77972f7](https://github.com/ulfgebhardt/dornhoeschen.de/commit/77972f777b895b996cdb1b1cc4755f8aa5c2198c))
+* **app:** give a tag a filter button from three loops on ([#92](https://github.com/ulfgebhardt/dornhoeschen.de/issues/92)) ([f400e4f](https://github.com/ulfgebhardt/dornhoeschen.de/commit/f400e4f3bb9d113506ecb67a19c8b12e8eb9b11e))
+* **app:** lay the wall out in two columns on a phone ([#94](https://github.com/ulfgebhardt/dornhoeschen.de/issues/94)) ([e656558](https://github.com/ulfgebhardt/dornhoeschen.de/commit/e656558f53cc8df8c9e95a746db94b47a25251f3))
+* **app:** treat quotes, spaces and hyphens as spellings of the same tag ([#93](https://github.com/ulfgebhardt/dornhoeschen.de/issues/93)) ([52aace1](https://github.com/ulfgebhardt/dornhoeschen.de/commit/52aace1d66d68e531b602a847a9d7ef18a9f4010))
+
+
+### Bug Fixes
+
+* **app:** keep hover effects off touch screens and size buttons for a finger ([#95](https://github.com/ulfgebhardt/dornhoeschen.de/issues/95)) ([a93e7d2](https://github.com/ulfgebhardt/dornhoeschen.de/commit/a93e7d2a332521ce9e1fa875f468ed5673c4b4a2))
+
 ## [1.12.2](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.12.1...1.12.2) (2026-12-07)
 
 
