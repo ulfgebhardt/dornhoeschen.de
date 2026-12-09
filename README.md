@@ -68,12 +68,23 @@ Filterleiste zeigt sie nicht als Knopf. Wer einen Eintrag hinzufügt, ändert da
 beides — und den Titel, den der *nächste* eingepflegte Loop bekommt; bereits
 geschriebene Titel bleiben, auch bei `--force`.
 
-Die Filterleiste lässt darüber hinaus weg, was nur an einem einzigen Loop hängt —
-sonst stünden dort mehrere hundert Knöpfe statt dreißig. Über die Detailseite ist
-ein solcher Tag trotzdem klickbar.
+Die Filterleiste lässt darüber hinaus weg, was an weniger als drei Loops hängt —
+sonst stünden dort mehrere hundert Knöpfe, und schon bei zwei Loops sind es
+überwiegend Einmal-Witze von pr0gramm. Über die Detailseite ist ein solcher Tag
+trotzdem klickbar.
 
-pr0gramm kennt keine Groß-/Kleinschreibung bei Tags: derselbe Tag kommt als
-`Original Content` und `original content` zurück. Die Leiste fasst sie zu einem
+Zugeklappt zeigt die Leiste nur die meistgenutzten Tags — auf dem Handy fünf, ab
+640 px Breite zwölf — und einen Knopf „Alle Tags“. Ein aktiver Filter bleibt
+sichtbar, auch wenn er weiter hinten steht. Die Anzahl steht im CSS, nicht im
+Script: die vorgerenderte Seite hat damit schon die richtige Länge und springt
+beim Laden nicht.
+
+pr0gramm behandelt jede Schreibweise als eigenen Tag: derselbe Tag kommt als
+`Original Content` und `original content`, als `Pixel Art` und `Pixelart` oder
+als `Musik` und `"Musik"` zurück. Verglichen wird deshalb ohne Groß-/Kleinschreibung,
+Anführungszeichen, Leerzeichen, Binde- und Unterstriche
+([`shared/utils/tags.ts`](shared/utils/tags.ts) — dieselbe Regel nutzt auch das
+Ingest-Script für die Liste der generischen Tags). Die Leiste fasst sie zu einem
 Knopf zusammen und zeigt die Schreibweise, die die meisten Loops verwenden (bei
 Gleichstand die des neuesten). Gefiltert wird entsprechend über alle
 Schreibweisen — die Zahl auf dem Knopf ist die Zahl der Loops, die er öffnet.

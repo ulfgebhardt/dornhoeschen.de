@@ -5,6 +5,11 @@
     Math.round(loops.value.reduce((sum, loop) => sum + loop.duration, 0) / 60),
   )
 
+  // Collapsed, the bar shows only the most used tags — how many is decided in CSS per
+  // breakpoint, so the server-rendered page already has the right length and nothing jumps
+  // on hydration. Expanded, it shows every tag.
+  const tagsExpanded = ref(false)
+
   const absolute = useAbsoluteUrl()
   const summary = computed(() => `${allLoops.length} Loops · ${totalMinutes.value} min`)
 
@@ -30,7 +35,13 @@
       <p class="header__subtitle">{{ loops.length }} Loops · {{ totalMinutes }} min</p>
     </header>
 
-    <nav v-if="tags.length" class="tags" aria-label="Nach Tag filtern">
+    <nav
+      v-if="tags.length"
+      id="tag-bar"
+      class="tags"
+      :class="{ 'tags--expanded': tagsExpanded }"
+      aria-label="Nach Tag filtern"
+    >
       <button
         v-for="entry in tags"
         :key="entry.tag"
@@ -40,6 +51,15 @@
         @click="setTag(entry.tag)"
       >
         {{ entry.label }} <span class="tags__count">{{ entry.count }}</span>
+      </button>
+      <button
+        class="tags__toggle button"
+        type="button"
+        aria-controls="tag-bar"
+        :aria-expanded="tagsExpanded"
+        @click="tagsExpanded = !tagsExpanded"
+      >
+        {{ tagsExpanded ? 'Weniger' : 'Alle Tags' }}
       </button>
     </nav>
 
@@ -83,9 +103,32 @@
     margin-bottom: 1.25rem;
   }
 
-  .tags__item {
+  /* Collapsed: the most used tags only, plus the one that is filtering wherever it ranks —
+     hiding the active filter would leave the wall narrowed for no visible reason. A phone
+     gets five, about two rows, so the first loop still shows without scrolling; wider
+     screens twelve, about one row. The toggle goes when there is nothing left to expand. */
+  @media (max-width: 639px) {
+    .tags:not(.tags--expanded) .tags__item:nth-child(n + 6):not([aria-pressed='true']),
+    .tags:not(:has(.tags__item:nth-child(6))) .tags__toggle {
+      display: none;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .tags:not(.tags--expanded) .tags__item:nth-child(n + 13):not([aria-pressed='true']),
+    .tags:not(:has(.tags__item:nth-child(13))) .tags__toggle {
+      display: none;
+    }
+  }
+
+  .tags__item,
+  .tags__toggle {
     padding: 0.25rem 0.6rem;
     font-size: 0.8rem;
+  }
+
+  .tags__toggle {
+    color: var(--fg-muted);
   }
 
   .tags__count {
@@ -101,6 +144,24 @@
   .grid > * {
     margin-bottom: 0.75rem;
     break-inside: avoid;
+  }
+
+  /* Below two 260 px columns the wall fell back to one, and a single poster filled most of a
+     phone's screen. Two narrower columns show four to six loops at once; the gutters shrink
+     with them so the posters keep the width. */
+  @media (max-width: 559px) {
+    .page {
+      padding: 0.75rem;
+    }
+
+    .grid {
+      columns: 2;
+      gap: 0.5rem;
+    }
+
+    .grid > * {
+      margin-bottom: 0.5rem;
+    }
   }
 
   .empty {

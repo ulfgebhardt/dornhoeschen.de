@@ -124,6 +124,12 @@ export default [
       '@typescript-eslint/no-non-null-assertion': 'off',
       'n/no-sync': 'off',
       'security/detect-non-literal-fs-filename': 'off',
+      // Playwright resolves no Nuxt alias, and the suite has to fold tags exactly as the app
+      // does — `shared/` is the one place that rule lives.
+      'import-x/no-relative-parent-imports': [
+        'error',
+        { ignore: ['^#', '^~', '^@', String.raw`^\.\./shared/`] },
+      ],
     },
   },
   {
@@ -154,7 +160,8 @@ export default [
     rules: {
       // Node's ESM resolver does not guess extensions, so a relative import has to carry
       // one — `./pr0gramm` threw `ERR_MODULE_NOT_FOUND` for exactly this reason.
-      'import-x/extensions': ['error', 'never', { json: 'always', mjs: 'always' }],
+      // `ts` too: `shared/` is TypeScript, which Node runs as it is since type stripping.
+      'import-x/extensions': ['error', 'never', { json: 'always', mjs: 'always', ts: 'always' }],
       'n/file-extension-in-import': ['error', 'always'],
       // The rule wants an alias instead of `../`, and the scripts have none — they run as
       // plain Node, outside anything Nuxt resolves. `content/generic-tags.json` is a level
