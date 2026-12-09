@@ -1,5 +1,6 @@
 import genericTagList from '~~/content/generic-tags.json'
 import loopsData from '~~/content/loops.json'
+import { foldTag } from '~~/shared/utils/tags'
 
 import type { Loop } from '~/types/loop'
 
@@ -10,11 +11,18 @@ const STORAGE_KEY = 'dornhoeschen:prefs'
  * The list lives in `content/` because the ingest script reads the same one to decide which
  * tag can stand in for a title — two lists answering that question gave two answers, and
  * `Musik` ended up a filter button while the title guesser called it meaningless.
- * Everything in it is lower case; matching folds the tag first.
+ * Folded like every tag it is compared with, so `mit ton` also catches `"Mit-Ton"`.
  */
-const GENERIC_TAGS = new Set(genericTagList)
+const GENERIC_TAGS = new Set(genericTagList.map(foldTag))
 
 const allLoops = (loopsData as Loop[]).slice()
+
+/**
+ * How many loops a tag needs before it gets a button. At two, pr0gramm's one-off jokes
+ * (`bisschen schwul`, `alle kauen keiner isst`) made up most of the bar: 41 buttons, of which
+ * 14 carry three loops or more. A tag below the bar stays reachable from the detail page.
+ */
+const MIN_LOOPS_PER_TAG = 3
 
 export interface Preferences {
   volume: number
@@ -28,7 +36,7 @@ const DEFAULT_PREFS: Preferences = {
 
 /** A tag and how many loops carry it. */
 export interface TagCount {
-  /** Folded to lower case — the identity every comparison runs against. */
+  /** Folded (`foldTag`) — the identity every comparison runs against. */
   tag: string
   /** The spelling the bar shows, picked from the ones the data actually uses. */
   label: string
@@ -90,12 +98,13 @@ export function useLoops(): Loops {
   const tags = computed(() => {
     const groups = new Map<string, TagGroup>()
     for (const loop of allLoops) {
-      // pr0gramm hands out `Feet` and `feet` as two tags, and a loop can carry both. The
+      // pr0gramm hands out `Feet`, `feet` and `"Feet"` as three tags, and a loop can carry
+      // several of them. The
       // number on the button counts loops, not mentions, so each tag scores once per loop —
       // while every spelling still gets its vote on how the button is written.
       const counted = new Set<string>()
       for (const spelling of loop.tags) {
-        const tag = spelling.toLowerCase()
+        const tag = foldTag(spelling)
         if (GENERIC_TAGS.has(tag)) {
           continue
         }
@@ -109,7 +118,7 @@ export function useLoops(): Loops {
       }
     }
     return [...groups.entries()]
-      .filter(([, group]) => group.count > 1)
+      .filter(([, group]) => group.count >= MIN_LOOPS_PER_TAG)
       .sort(([left, a], [right, b]) => b.count - a.count || left.localeCompare(right))
       .map(([tag, group]) => ({
         tag,
@@ -125,7 +134,7 @@ export function useLoops(): Loops {
     // loops tagged `Original Content` out of a filter whose button says five.
     return tag === null
       ? allLoops
-      : allLoops.filter((loop) => loop.tags.some((entry) => entry.toLowerCase() === tag))
+      : allLoops.filter((loop) => loop.tags.some((entry) => foldTag(entry) === tag))
   })
 
   function byId(id: number): Loop | null {
@@ -155,7 +164,7 @@ export function useLoops(): Loops {
 
   /** Folds what it is handed, so a tag pressed on the detail page hits the same filter. */
   function setTag(tag: string | null): void {
-    const next = tag === null ? null : tag.toLowerCase()
+    const next = tag === null ? null : foldTag(tag)
     activeTag.value = activeTag.value === next ? null : next
   }
 

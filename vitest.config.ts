@@ -16,6 +16,15 @@ export default defineConfig({
       },
       {
         test: {
+          // Code both sides import — the app and the ingest script. Pure functions, so plain
+          // Node like the scripts.
+          name: 'shared',
+          include: ['shared/**/*.spec.ts'],
+          environment: 'node',
+        },
+      },
+      {
+        test: {
           // Its own project, not a file under `scripts`: what it checks is the committed
           // data, and it has no module under test at all. It is also the one suite that
           // reads the real `content/loops.json` instead of a fixture — `vitest --project
@@ -40,7 +49,7 @@ export default defineConfig({
       reporter: ['text', 'html'],
       // SFCs are measured too: most of this app's logic sits in a `<script setup>`, and a
       // number that stops at the `.ts` files would describe a fraction of the code.
-      include: ['app/**/*.{ts,vue}', 'scripts/**/*.mjs'],
+      include: ['app/**/*.{ts,vue}', 'scripts/**/*.mjs', 'shared/**/*.ts'],
       exclude: [
         // Types only — there is nothing to execute.
         'app/types/**',
@@ -65,6 +74,7 @@ export default defineConfig({
         branches: 81,
         statements: 78,
         'app/**': { lines: 97, functions: 97, branches: 88, statements: 97 },
+        'shared/**': { lines: 100, functions: 100, branches: 100, statements: 100 },
         'scripts/pr0gramm.mjs': { lines: 100, functions: 100, branches: 100, statements: 100 },
         'scripts/ingest.mjs': { lines: 39, functions: 33, branches: 54, statements: 40 },
       },
