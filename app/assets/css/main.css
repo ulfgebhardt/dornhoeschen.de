@@ -66,8 +66,18 @@ button {
   transition: border-color 0.15s, background 0.15s;
 }
 
-.button:hover {
-  border-color: var(--fg-muted);
+@media (hover: hover) {
+  .button:hover {
+    border-color: var(--fg-muted);
+  }
+}
+
+/* A finger needs more than the 26 px a tag button has with a mouse. 40 px rather than the
+   44 px of Apple's guideline: the tag bar wraps, and every extra pixel is one row taller. */
+@media (pointer: coarse) {
+  .button {
+    min-height: 2.5rem;
+  }
 }
 
 .button[aria-pressed="true"] {
