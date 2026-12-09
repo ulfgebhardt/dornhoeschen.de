@@ -72,6 +72,12 @@ Die Filterleiste lässt darüber hinaus weg, was nur an einem einzigen Loop hän
 sonst stünden dort mehrere hundert Knöpfe statt dreißig. Über die Detailseite ist
 ein solcher Tag trotzdem klickbar.
 
+Zugeklappt zeigt die Leiste nur die meistgenutzten Tags — auf dem Handy fünf, ab
+640 px Breite zwölf — und einen Knopf „Alle Tags“. Ein aktiver Filter bleibt
+sichtbar, auch wenn er weiter hinten steht. Die Anzahl steht im CSS, nicht im
+Script: die vorgerenderte Seite hat damit schon die richtige Länge und springt
+beim Laden nicht.
+
 pr0gramm kennt keine Groß-/Kleinschreibung bei Tags: derselbe Tag kommt als
 `Original Content` und `original content` zurück. Die Leiste fasst sie zu einem
 Knopf zusammen und zeigt die Schreibweise, die die meisten Loops verwenden (bei
