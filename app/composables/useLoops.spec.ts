@@ -61,7 +61,7 @@ describe('the wall', () => {
 
     setTag('chill')
 
-    expect(ids(loops.value)).toStrictEqual([3, 4])
+    expect(ids(loops.value)).toStrictEqual([2, 3, 4])
     expect(ids(allLoops)).toStrictEqual([1, 2, 3, 4, 5])
   })
 })
@@ -70,11 +70,11 @@ describe('the tag bar', () => {
   it('ranks tags by how many loops carry them, then alphabetically', () => {
     const { tags } = useLoops()
 
-    // `sandstorm` and `techno` tie at three, so the second criterion decides.
+    // All three tie at three, so the second criterion decides.
     expect(tags.value).toStrictEqual([
+      { tag: 'chill', label: 'Chill', count: 3 },
       { tag: 'sandstorm', label: 'Sandstorm', count: 3 },
       { tag: 'techno', label: 'techno', count: 3 },
-      { tag: 'chill', label: 'Chill', count: 2 },
     ])
   })
 
@@ -107,8 +107,8 @@ describe('the tag bar', () => {
     const chill = tags.value.find((entry) => entry.tag === 'chill')
 
     // Loop 3 is tagged `chill` and `Chill`; the button says how many loops it opens, so it
-    // says two — while the spelling is decided by all three mentions and reads `Chill`.
-    expect(chill).toStrictEqual({ tag: 'chill', label: 'Chill', count: 2 })
+    // says three — while the spelling is decided by all four mentions and reads `Chill`.
+    expect(chill).toStrictEqual({ tag: 'chill', label: 'Chill', count: 3 })
 
     setTag('chill')
 
@@ -138,6 +138,18 @@ describe('the tag bar', () => {
     const listed = tags.value.map((entry) => entry.tag)
 
     expect(listed).not.toContain('solo')
+  })
+
+  it('drops a tag that two loops carry — below the bar, still on the detail page', () => {
+    const { tags, setTag, loops } = useLoops()
+    const listed = tags.value.map((entry) => entry.tag)
+
+    expect(listed).not.toContain('duo')
+
+    // No button, but the filter itself still works when the detail page sets it.
+    setTag('duo')
+
+    expect(ids(loops.value)).toStrictEqual([2, 3])
   })
 
   it('offers a button for every tag it counts, and counts what the button opens', () => {

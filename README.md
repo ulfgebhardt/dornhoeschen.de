@@ -68,9 +68,10 @@ Filterleiste zeigt sie nicht als Knopf. Wer einen Eintrag hinzufügt, ändert da
 beides — und den Titel, den der *nächste* eingepflegte Loop bekommt; bereits
 geschriebene Titel bleiben, auch bei `--force`.
 
-Die Filterleiste lässt darüber hinaus weg, was nur an einem einzigen Loop hängt —
-sonst stünden dort mehrere hundert Knöpfe statt dreißig. Über die Detailseite ist
-ein solcher Tag trotzdem klickbar.
+Die Filterleiste lässt darüber hinaus weg, was an weniger als drei Loops hängt —
+sonst stünden dort mehrere hundert Knöpfe, und schon bei zwei Loops sind es
+überwiegend Einmal-Witze von pr0gramm. Über die Detailseite ist ein solcher Tag
+trotzdem klickbar.
 
 pr0gramm kennt keine Groß-/Kleinschreibung bei Tags: derselbe Tag kommt als
 `Original Content` und `original content` zurück. Die Leiste fasst sie zu einem
