@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.1](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.13.0...1.13.1) (2026-12-12)
+
+
+### Build System & Dependencies
+
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.1 ([#97](https://github.com/ulfgebhardt/dornhoeschen.de/issues/97)) ([bebb635](https://github.com/ulfgebhardt/dornhoeschen.de/commit/bebb635d3ac89000cc62252c75cd591038a80416))
+
 ## [1.13.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.12.2...1.13.0) (2026-12-09)
 
 
