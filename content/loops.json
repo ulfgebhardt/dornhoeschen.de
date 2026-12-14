@@ -1,5 +1,41 @@
 [
   {
+    "id": 7235013,
+    "title": "Der Spitzbube",
+    "tags": [
+      "Der Spitzbube",
+      "The Color of Pomegranates",
+      "KI Musik",
+      "Die Farbe des Granatapfels",
+      "Der Mann vor dem Sonnenlicht",
+      "Ach das ist OC",
+      "Armenien",
+      "arte ist informiert",
+      "das ist Kunst",
+      "music",
+      "sound",
+      "video",
+      "goldene Perle",
+      "\"Musik\""
+    ],
+    "featured": false,
+    "source": {
+      "platform": "pr0gramm",
+      "url": "https://pr0gramm.com/new/7235013",
+      "uploader": "capac",
+      "postedAt": "2026-12-12T18:03:23.000Z",
+      "original": null
+    },
+    "width": 854,
+    "height": 480,
+    "duration": 211.22,
+    "video": "/loops/7235013.mp4",
+    "poster": "/loops/7235013.jpg",
+    "bytes": 22538978,
+    "variant": "h264-sd",
+    "addedAt": "2026-12-13T04:22:48.849Z"
+  },
+  {
     "id": 7223047,
     "title": "Stop waiting",
     "tags": [
