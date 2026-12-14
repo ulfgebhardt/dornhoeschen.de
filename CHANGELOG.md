@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.14.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.13.0...1.14.0) (2026-12-14)
+
+
+### Features
+
+* **content:** add loop 7235013 "Der Spitzbube" ([#103](https://github.com/ulfgebhardt/dornhoeschen.de/issues/103)) ([27a2d32](https://github.com/ulfgebhardt/dornhoeschen.de/commit/27a2d3244ba9ac4c9d2afae60d8b37f0048bb125))
+* **content:** add loop 7236328 "Atomkern" ([#104](https://github.com/ulfgebhardt/dornhoeschen.de/issues/104)) ([1a53d33](https://github.com/ulfgebhardt/dornhoeschen.de/commit/1a53d331513b8c450d66496d270794d354f78727))
+
+
+### Build System & Dependencies
+
+* **deps-dev:** bump prettier from 3.10.1 to 3.10.2 ([#101](https://github.com/ulfgebhardt/dornhoeschen.de/issues/101)) ([81526f1](https://github.com/ulfgebhardt/dornhoeschen.de/commit/81526f1bb27e4742a3b9047aa1b33a976753735d))
+* **deps-dev:** bump vue-tsc from 3.3.14 to 3.4.1 ([#100](https://github.com/ulfgebhardt/dornhoeschen.de/issues/100)) ([d8110a9](https://github.com/ulfgebhardt/dornhoeschen.de/commit/d8110a96fba442fdedaea02e40b3d0e3ed1515c0))
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.1 ([#97](https://github.com/ulfgebhardt/dornhoeschen.de/issues/97)) ([bebb635](https://github.com/ulfgebhardt/dornhoeschen.de/commit/bebb635d3ac89000cc62252c75cd591038a80416))
+* **deps:** bump vue from 3.5.46 to 3.5.47 ([#98](https://github.com/ulfgebhardt/dornhoeschen.de/issues/98)) ([262d892](https://github.com/ulfgebhardt/dornhoeschen.de/commit/262d8922202185247c68d16b36d13427246d32cf))
+* **deps:** bump vue-router from 5.6.0 to 5.7.1 ([#99](https://github.com/ulfgebhardt/dornhoeschen.de/issues/99)) ([5a55b1a](https://github.com/ulfgebhardt/dornhoeschen.de/commit/5a55b1a32816fafe27bd0530a9466f84aad29657))
+
 ## [1.13.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.12.2...1.13.0) (2026-12-09)
 
 
