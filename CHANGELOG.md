@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.14.0...1.15.0) (2026-12-18)
+
+
+### Features
+
+* **content:** add loop 7239908 "2 kg Schminke" ([#105](https://github.com/ulfgebhardt/dornhoeschen.de/issues/105)) ([c20bfd2](https://github.com/ulfgebhardt/dornhoeschen.de/commit/c20bfd262b91ad867a2e747795c8edb0d4e7f967))
+
 ## [1.14.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.13.0...1.14.0) (2026-12-14)
 
 
