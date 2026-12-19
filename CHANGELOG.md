@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.15.1](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.15.0...1.15.1) (2026-12-19)
+
+
+### Build System & Dependencies
+
+* **deps-dev:** bump @nuxt/test-utils from 4.4.0 to 4.5.0 in the nuxt group ([#108](https://github.com/ulfgebhardt/dornhoeschen.de/issues/108)) ([93bddc9](https://github.com/ulfgebhardt/dornhoeschen.de/commit/93bddc993dcd725bc56575a3295ff0995992543a))
+* **deps-dev:** bump @playwright/test from 1.65.2 to 1.66.0 ([#110](https://github.com/ulfgebhardt/dornhoeschen.de/issues/110)) ([1f06e2f](https://github.com/ulfgebhardt/dornhoeschen.de/commit/1f06e2fff84763bd1d60317d089587793964d014))
+* **deps-dev:** bump eslint from 10.16.0 to 10.17.0 ([#109](https://github.com/ulfgebhardt/dornhoeschen.de/issues/109)) ([34d9991](https://github.com/ulfgebhardt/dornhoeschen.de/commit/34d99917c69e0d18f76f3fd21ba6c2ec3f33cb20))
+* **deps-dev:** bump prettier from 3.10.2 to 3.10.3 ([#112](https://github.com/ulfgebhardt/dornhoeschen.de/issues/112)) ([ac9649b](https://github.com/ulfgebhardt/dornhoeschen.de/commit/ac9649be5f6e9261c0ca4bad73dbce179c02523a))
+* **deps-dev:** bump vue-tsc from 3.4.1 to 3.4.2 ([#111](https://github.com/ulfgebhardt/dornhoeschen.de/issues/111)) ([9beb336](https://github.com/ulfgebhardt/dornhoeschen.de/commit/9beb336155dc1a81aba65a0162b946c8e7cbb247))
+
 ## [1.15.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.14.0...1.15.0) (2026-12-18)
 
 
