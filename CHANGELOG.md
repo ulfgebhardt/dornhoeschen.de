@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.16.0...1.17.0) (2026-12-22)
+
+
+### Features
+
+* **content:** add loop 7243939 "Volny" ([#115](https://github.com/ulfgebhardt/dornhoeschen.de/issues/115)) ([d00f5cc](https://github.com/ulfgebhardt/dornhoeschen.de/commit/d00f5cc86bf7f0c6f8a88991f6e660a4616df132))
+
 ## [1.16.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.15.0...1.16.0) (2026-12-20)
 
 
