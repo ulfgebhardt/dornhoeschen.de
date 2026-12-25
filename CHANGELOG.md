@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.17.0...1.18.0) (2026-12-25)
+
+
+### Features
+
+* **content:** add loop 7247753 "Brücke" ([#117](https://github.com/ulfgebhardt/dornhoeschen.de/issues/117)) ([d3ac52d](https://github.com/ulfgebhardt/dornhoeschen.de/commit/d3ac52d57d42247685cbe7dbc2b4684ac2c80f02))
+
 ## [1.17.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.16.0...1.17.0) (2026-12-22)
 
 
