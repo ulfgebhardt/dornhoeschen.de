@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.18.1](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.18.0...1.18.1) (2026-12-26)
+
+
+### Build System & Dependencies
+
+* **deps:** bump actions/create-github-app-token from 3.4.0 to 3.5.0 ([#119](https://github.com/ulfgebhardt/dornhoeschen.de/issues/119)) ([7cf9b44](https://github.com/ulfgebhardt/dornhoeschen.de/commit/7cf9b4447a5b51f1297b00187b513c58343e06da))
+* **deps:** bump googleapis/release-please-action from 5.0.3 to 5.0.4 ([#120](https://github.com/ulfgebhardt/dornhoeschen.de/issues/120)) ([73074e6](https://github.com/ulfgebhardt/dornhoeschen.de/commit/73074e6d178800ee7b9eb6b2c4dbfa0d024c3ae9))
+
 ## [1.18.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.17.0...1.18.0) (2026-12-25)
 
 
