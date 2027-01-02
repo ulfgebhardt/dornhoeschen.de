@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.20.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.19.0...1.20.0) (2027-01-02)
+
+
+### Features
+
+* **content:** add loop 7255701 "Bonne année" ([#131](https://github.com/ulfgebhardt/dornhoeschen.de/issues/131)) ([452caff](https://github.com/ulfgebhardt/dornhoeschen.de/commit/452caff62361b013980a86239d211676d9c72d9a))
+
+
+### Build System & Dependencies
+
+* **deps-dev:** bump @playwright/test from 1.66.0 to 1.66.1 ([#126](https://github.com/ulfgebhardt/dornhoeschen.de/issues/126)) ([1edf21b](https://github.com/ulfgebhardt/dornhoeschen.de/commit/1edf21b781c83f45e17cdd5b3298197fc7e2f3aa))
+* **deps-dev:** bump eslint-config-it4c from 0.15.0 to 0.17.0 ([#122](https://github.com/ulfgebhardt/dornhoeschen.de/issues/122)) ([a8e507f](https://github.com/ulfgebhardt/dornhoeschen.de/commit/a8e507f999c96dcb2c648dd434cedebc45e64886))
+* **deps-dev:** bump vue-tsc from 3.4.2 to 3.4.5 ([#123](https://github.com/ulfgebhardt/dornhoeschen.de/issues/123)) ([23961ac](https://github.com/ulfgebhardt/dornhoeschen.de/commit/23961acdbc3887dbf04f8585a671fa48f8f21d67))
+* **deps:** bump amannn/action-semantic-pull-request from 6.1.4 to 6.1.5 ([#130](https://github.com/ulfgebhardt/dornhoeschen.de/issues/130)) ([8e97686](https://github.com/ulfgebhardt/dornhoeschen.de/commit/8e976866f0e761cb0d56289ac9a41c706209aa2d))
+* **deps:** bump vue from 3.5.47 to 3.5.48 ([#125](https://github.com/ulfgebhardt/dornhoeschen.de/issues/125)) ([7903cbe](https://github.com/ulfgebhardt/dornhoeschen.de/commit/7903cbe4b4cc2be7e31086567340f8e3248eb6c7))
+* **deps:** bump vue-router from 5.7.1 to 5.7.7 ([#124](https://github.com/ulfgebhardt/dornhoeschen.de/issues/124)) ([6005f45](https://github.com/ulfgebhardt/dornhoeschen.de/commit/6005f45a3815711a6c4a121413d754791228bfcf))
+
 ## [1.19.0](https://github.com/ulfgebhardt/dornhoeschen.de/compare/1.18.0...1.19.0) (2027-01-01)
 
 
